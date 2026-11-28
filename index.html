@@ -1,1191 +1,1354 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المسابقة الكبرى (1000 سؤال) | قناة على بصيرة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --emerald-deep: #041f18;
-    --emerald-dark: #062c22;
-    --emerald-main: #0b4636;
-    --emerald-light: #156e56;
-    --gold-main: #d4af37;
-    --gold-bright: #f5d76e;
-    --gold-light: #f8ecc2;
-    --gold-glow: rgba(212, 175, 55, 0.4);
-    --cream-bg: #faf6ed;
-    --card-bg: #ffffff;
-    --text-dark: #182421;
-    --text-muted: #5a6965;
-    --border-ornate: #e3d4b0;
-
-    --lvl1-bg: #e7f6ee; --lvl1-color: #136640; --lvl1-border: #8ad1b0;
-    --lvl2-bg: #fef4e0; --lvl2-color: #945806; --lvl2-border: #ecc67d;
-    --lvl3-bg: #fae6eb; --lvl3-color: #7d1931; --lvl3-border: #e09bab;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Cairo', sans-serif;
-    background-color: var(--cream-bg);
-    background-image: 
-      radial-gradient(circle at 10% 10%, rgba(212, 175, 55, 0.1) 0%, transparent 35%),
-      radial-gradient(circle at 90% 90%, rgba(11, 70, 54, 0.09) 0%, transparent 40%),
-      url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.08'%3E%3Cpath d='M40 0l11.55 20H28.45L40 0zm0 80l11.55-20H28.45L40 80zM0 40l20-11.55v23.1L0 40zm80 0L60 28.45v23.1L80 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    color: var(--text-dark);
-    min-height: 100vh;
-    padding-bottom: 65px;
-  }
-
-  header {
-    background: radial-gradient(circle at top center, #12614b 0%, var(--emerald-dark) 65%, var(--emerald-deep) 100%);
-    color: #fff;
-    text-align: center;
-    padding: 48px 20px 72px;
-    position: relative;
-    border-bottom: 5px solid var(--gold-main);
-    box-shadow: 0 15px 40px rgba(4, 31, 24, 0.35);
-    overflow: hidden;
-  }
-
-  .header-ornament {
-    position: absolute;
-    font-size: 230px;
-    color: rgba(212, 175, 55, 0.06);
-    pointer-events: none;
-    user-select: none;
-  }
-  .orn-right { top: -55px; right: -45px; }
-  .orn-left { bottom: -65px; left: -45px; }
-
-  .top-bar-actions {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    right: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 20;
-  }
-
-  .cloud-status {
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(212, 175, 55, 0.45);
-    color: var(--gold-light);
-    padding: 5px 14px;
-    border-radius: 50px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .dot-live {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #2ecc71;
-    box-shadow: 0 0 8px #2ecc71;
-  }
-
-  .admin-trigger {
-    background: rgba(212, 175, 55, 0.16);
-    border: 1px solid var(--gold-main);
-    color: var(--gold-bright);
-    padding: 6px 16px;
-    border-radius: 50px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-
-  .admin-trigger:hover, .admin-trigger.logged-in {
-    background: var(--gold-main);
-    color: var(--emerald-deep);
-  }
-
-  .bismillah {
-    font-family: 'Amiri', serif;
-    font-size: 1.35rem;
-    color: var(--gold-bright);
-    margin-bottom: 10px;
-  }
-
-  .channel-badge {
-    display: inline-block;
-    background: linear-gradient(90deg, rgba(212,175,55,0.12), rgba(212,175,55,0.28), rgba(212,175,55,0.12));
-    border: 1px solid var(--gold-main);
-    color: var(--gold-light);
-    padding: 6px 24px;
-    border-radius: 50px;
-    font-size: 0.95rem;
-    font-weight: 800;
-    margin-bottom: 14px;
-  }
-
-  .ornate-title {
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 3.6rem;
-    color: var(--gold-main);
-    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-    margin-bottom: 10px;
-    line-height: 1.25;
-  }
-
-  .subtitle {
-    font-family: 'Amiri', serif;
-    font-size: 1.4rem;
-    color: #e9f3f0;
-    max-width: 680px;
-    margin: 0 auto;
-  }
-
-  .stats-container {
-    max-width: 1040px;
-    margin: -42px auto 28px;
-    padding: 0 15px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 16px;
-    position: relative;
-    z-index: 10;
-  }
-
-  .stat-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-ornate);
-    border-top: 4px solid var(--gold-main);
-    border-radius: 18px;
-    padding: 18px 15px;
-    text-align: center;
-    box-shadow: 0 10px 25px rgba(6, 44, 34, 0.08);
-  }
-
-  .stat-value {
-    font-family: 'Amiri', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--emerald-main);
-  }
-
-  .stat-label {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    font-weight: 700;
-  }
-
-  .main-container {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 15px;
-  }
-
-  .main-nav-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 22px;
-    flex-wrap: wrap;
-  }
-
-  .nav-tab {
-    padding: 11px 24px;
-    border-radius: 14px;
-    border: 1.5px solid var(--border-ornate);
-    background: #fff;
-    font-family: 'Cairo', sans-serif;
-    font-weight: 800;
-    font-size: 0.95rem;
-    color: var(--emerald-dark);
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-
-  .nav-tab.active {
-    background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-main));
-    color: var(--gold-bright);
-    border-color: var(--gold-main);
-    box-shadow: 0 6px 18px rgba(11, 70, 54, 0.2);
-  }
-
-  .contestant-box {
-    background: linear-gradient(135deg, #ffffff 0%, #fcf8ee 100%);
-    border: 1.5px solid var(--gold-main);
-    border-radius: 18px;
-    padding: 18px 22px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.12);
-  }
-
-  .contestant-inputs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    flex: 1;
-  }
-
-  .input-field {
-    padding: 10px 15px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border-ornate);
-    font-family: 'Cairo', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    min-width: 210px;
-    outline: none;
-    background: #fff;
-  }
-
-  .input-field:focus { border-color: var(--emerald-main); }
-
-  .levels-bar {
-    background: #fff;
-    border: 1px solid var(--border-ornate);
-    border-radius: 16px;
-    padding: 14px 18px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .levels-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  .level-pill {
-    padding: 7px 15px;
-    border-radius: 50px;
-    border: 1.5px solid var(--border-ornate);
-    background: var(--cream-bg);
-    font-family: 'Cairo', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .level-pill.active-all { background: var(--emerald-main); color: #fff; border-color: var(--emerald-main); }
-  .level-pill.active-1 { background: var(--lvl1-bg); color: var(--lvl1-color); border-color: var(--lvl1-color); }
-  .level-pill.active-2 { background: var(--lvl2-bg); color: var(--lvl2-color); border-color: var(--lvl2-color); }
-  .level-pill.active-3 { background: var(--lvl3-bg); color: var(--lvl3-color); border-color: var(--lvl3-color); }
-
-  .controls-bar {
-    margin-bottom: 22px;
-    padding: 15px 20px;
-    background: #fff;
-    border-radius: 16px;
-    border: 1px solid var(--border-ornate);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-  }
-
-  select {
-    padding: 9px 14px;
-    border-radius: 10px;
-    border: 1.5px solid var(--emerald-main);
-    font-family: 'Cairo', sans-serif;
-    font-weight: 700;
-    color: var(--emerald-dark);
-    background: var(--cream-bg);
-    cursor: pointer;
-  }
-
-  .btn {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 10px;
-    font-family: 'Cairo', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.2s;
-  }
-
-  .btn-gold {
-    background: linear-gradient(135deg, #d4af37, #b58d1d);
-    color: #062c22;
-    box-shadow: 0 4px 12px var(--gold-glow);
-  }
-  .btn-gold:hover { transform: translateY(-2px); }
-
-  .btn-emerald { background: var(--emerald-main); color: #fff; }
-  .btn-emerald:hover { background: var(--emerald-dark); transform: translateY(-2px); }
-
-  .btn-danger { background: #8b2635; color: #fff; }
-
-  .admin-panel {
-    background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-dark));
-    color: var(--gold-light);
-    border: 2px solid var(--gold-main);
-    border-radius: 18px;
-    padding: 20px;
-    margin-bottom: 22px;
-    display: none;
-  }
-  .admin-panel.active { display: block; }
-
-  .admin-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(212, 175, 55, 0.25);
-  }
-
-  .day-header {
-    text-align: center;
-    margin-bottom: 24px;
-    padding: 22px;
-    background: linear-gradient(to left, transparent, rgba(212, 175, 55, 0.16), transparent);
-    border-radius: 14px;
-  }
-
-  .day-header h2 {
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 2.3rem;
-    color: var(--emerald-dark);
-  }
-
-  .questions-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .q-card {
-    background: var(--card-bg);
-    border-radius: 18px;
-    padding: 24px 26px;
-    border: 1px solid var(--border-ornate);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.04);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-
-  .q-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(11, 70, 54, 0.1);
-  }
-
-  .q-card.cat-prophets { border-right: 6px solid #d4af37; }
-  .q-card.cat-sahaba { border-right: 6px solid #0b4636; }
-  .q-card.cat-tabieen { border-right: 6px solid #1e6f5c; }
-  .q-card.cat-general { border-right: 6px solid #8c5e2a; }
-
-  .q-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
-  .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-  .q-number {
-    font-family: 'Amiri', serif;
-    font-weight: 700;
-    font-size: 1.15rem;
-    background: var(--emerald-dark);
-    color: var(--gold-main);
-    padding: 4px 15px;
-    border-radius: 20px;
-    border: 1px solid var(--gold-main);
-  }
-
-  .level-badge {
-    font-size: 0.78rem;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 8px;
-    border: 1px solid transparent;
-  }
-  .lvl-1 { background: var(--lvl1-bg); color: var(--lvl1-color); border-color: var(--lvl1-border); }
-  .lvl-2 { background: var(--lvl2-bg); color: var(--lvl2-color); border-color: var(--lvl2-border); }
-  .lvl-3 { background: var(--lvl3-bg); color: var(--lvl3-color); border-color: var(--lvl3-border); }
-
-  .q-category {
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 8px;
-    background: var(--cream-bg);
-    color: var(--emerald-main);
-    border: 1px solid var(--border-ornate);
-  }
-
-  .q-text {
-    font-family: 'Amiri', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--text-dark);
-    line-height: 1.65;
-    margin-bottom: 16px;
-  }
-
-  .options-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 11px;
-  }
-
-  .option-item {
-    background: var(--cream-bg);
-    border: 1.5px solid #dfd3b8;
-    padding: 11px 16px;
-    border-radius: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .option-item:hover { border-color: var(--gold-main); background: #f6eedc; }
-
-  .option-item.selected {
-    background: #e3f2ed;
-    border-color: var(--emerald-main);
-    color: var(--emerald-dark);
-    box-shadow: 0 0 0 2px rgba(11, 70, 54, 0.18);
-  }
-
-  .answer-box {
-    display: none;
-    margin-top: 14px;
-    padding: 14px 18px;
-    background: linear-gradient(135deg, rgba(11, 70, 54, 0.08), rgba(212, 175, 55, 0.14));
-    border-right: 4px solid var(--emerald-main);
-    border-radius: 10px;
-    font-weight: 700;
-    color: var(--emerald-dark);
-  }
-  .answer-box.visible { display: block; }
-
-  .toggle-ans-btn {
-    background: none; border: none;
-    color: var(--emerald-light);
-    font-family: 'Cairo', sans-serif;
-    font-weight: 700; font-size: 0.88rem;
-    cursor: pointer; text-decoration: underline;
-    margin-top: 10px;
-  }
-
-  .leaderboard-card {
-    background: #fff;
-    border: 1.5px solid var(--gold-main);
-    border-radius: 20px;
-    padding: 25px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-  }
-
-  .lb-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 18px;
-    border-bottom: 1px solid #f0e8d5;
-    border-radius: 12px;
-    margin-bottom: 8px;
-    background: var(--cream-bg);
-  }
-  .lb-row.top-1 { background: linear-gradient(90deg, #fff8dc, #f5e39c); border: 1.5px solid #d4af37; }
-  .lb-row.top-2 { background: #f4f6f7; border: 1px solid #bdc3c7; }
-  .lb-row.top-3 { background: #fdf0e6; border: 1px solid #d99b66; }
-
-  .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(4, 31, 24, 0.8);
-    backdrop-filter: blur(5px);
-    display: none; align-items: center; justify-content: center;
-    z-index: 1000; padding: 15px;
-  }
-  .modal-overlay.open { display: flex; }
-
-  .modal-box {
-    background: #fff;
-    border: 2px solid var(--gold-main);
-    border-radius: 22px;
-    padding: 30px 25px;
-    max-width: 420px; width: 100%;
-    text-align: center;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
-  }
-
-  .modal-box h3 {
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 2rem;
-    color: var(--emerald-dark);
-    margin-bottom: 8px;
-  }
-
-  .modal-box input {
-    width: 100%;
-    padding: 12px 15px;
-    margin: 8px 0;
-    border-radius: 10px;
-    border: 1.5px solid var(--border-ornate);
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.95rem;
-    outline: none;
-  }
-
-  .toast {
-    position: fixed; bottom: 25px; left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: var(--emerald-deep);
-    color: var(--gold-bright);
-    border: 1.5px solid var(--gold-main);
-    padding: 12px 28px;
-    border-radius: 50px;
-    font-weight: 700;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-    transition: transform 0.35s ease;
-    z-index: 999;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); }
-
-  @media (max-width: 600px) {
-    .ornate-title { font-size: 2.5rem; }
-    .q-text { font-size: 1.38rem; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة على بصيرة — 1000 سؤال في 100 يوم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* الثيم الافتراضي: ثلجي */
+    :root,
+    [data-theme="icy"] {
+      --bg-page: #f2f7fb;
+      --bg-dot: rgba(29, 112, 184, 0.14);
+      --bg-card: #ffffff;
+      --bg-subtle: #eef5fb;
+      --ink-main: #0f2438;
+      --ink-muted: #4b657d;
+      --accent: #1565c0;
+      --accent-dark: #0d47a1;
+      --accent-contrast: #ffffff;
+      --gold: #d99b16;
+      --gold-soft: #fff8e6;
+      --border: #d7e5f2;
+      --option-bg: #f8fbfe;
+      --option-hover: #eaf3fc;
+      --reveal-bg: #e7f3fe;
+      --reveal-border: #9bc7f2;
+      --reveal-ink: #0b396b;
+      --lv1: #198754;
+      --lv2: #b58100;
+      --lv3: #b02a37;
+      --shadow: 0 10px 28px rgba(15, 36, 56, 0.07);
+    }
+
+    /* ثيم داكن */
+    [data-theme="dark"] {
+      --bg-page: #0a110d;
+      --bg-dot: rgba(46, 204, 113, 0.12);
+      --bg-card: #101d16;
+      --bg-subtle: #16281e;
+      --ink-main: #f3f8f5;
+      --ink-muted: #9eb8a9;
+      --accent: #22c55e;
+      --accent-dark: #15803d;
+      --accent-contrast: #06130b;
+      --gold: #e0b338;
+      --gold-soft: rgba(224, 179, 56, 0.14);
+      --border: #233b2e;
+      --option-bg: #14241b;
+      --option-hover: #1c3226;
+      --reveal-bg: rgba(34, 197, 94, 0.14);
+      --reveal-border: rgba(34, 197, 94, 0.4);
+      --reveal-ink: #bbf7d0;
+      --lv1: #22c55e;
+      --lv2: #eab308;
+      --lv3: #ef4444;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ثيم فاتح */
+    [data-theme="light"] {
+      --bg-page: #f8f9fa;
+      --bg-dot: rgba(20, 20, 20, 0.08);
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f3f5;
+      --ink-main: #141414;
+      --ink-muted: #555555;
+      --accent: #1f2937;
+      --accent-dark: #111827;
+      --accent-contrast: #ffffff;
+      --gold: #c59b27;
+      --gold-soft: #fbf5e4;
+      --border: #e2e6ea;
+      --option-bg: #fafafa;
+      --option-hover: #f0f2f5;
+      --reveal-bg: #eef2f6;
+      --reveal-border: #cbd5e1;
+      --reveal-ink: #111827;
+      --lv1: #198754;
+      --lv2: #b58100;
+      --lv3: #b02a37;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ثيم ثلجي داكن */
+    [data-theme="icy-dark"] {
+      --bg-page: #081522;
+      --bg-dot: rgba(56, 189, 248, 0.12);
+      --bg-card: #0e2236;
+      --bg-subtle: #142f4a;
+      --ink-main: #eef7ff;
+      --ink-muted: #9bc0df;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --accent-contrast: #061626;
+      --gold: #f0c14b;
+      --gold-soft: rgba(240, 193, 75, 0.14);
+      --border: #1e3d5c;
+      --option-bg: #112940;
+      --option-hover: #183754;
+      --reveal-bg: rgba(56, 189, 248, 0.14);
+      --reveal-border: rgba(56, 189, 248, 0.4);
+      --reveal-ink: #bae6fd;
+      --lv1: #22c55e;
+      --lv2: #facc15;
+      --lv3: #f87171;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding-bottom: 75px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .channel-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .theme-switcher {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .theme-btn {
+      background: transparent;
+      color: #ffffff;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn.active {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .admin-btn {
+      background: var(--gold);
+      color: #141414;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    h1.title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1rem;
+      max-width: 760px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .stat-box strong {
+      font-size: 1.15rem;
+      color: #ffe58f;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 22px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      color: var(--ink-main);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .contestant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #141414;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+      border: 1.5px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .badge-1 { background: var(--lv1); }
+    .badge-2 { background: var(--lv2); color: #141414; }
+    .badge-3 { background: var(--lv3); }
+
+    .q-topic {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      background: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--ink-main);
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--option-bg);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: var(--option-hover);
+    }
+
+    .option-btn.selected {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .answer-reveal {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--reveal-bg);
+      border: 1px solid var(--reveal-border);
+      color: var(--reveal-ink);
+      font-size: 0.93rem;
+      display: none;
+    }
+
+    .answer-reveal.show {
+      display: block;
+    }
+
+    /* لوحة المشرف */
+    #adminPanel {
+      display: none;
+      background: var(--bg-card);
+      color: var(--ink-main);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--accent);
+    }
+
+    #adminPanel.open {
+      display: block;
+    }
+
+    .admin-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-login-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .admin-sub-table-wrap {
+      display: none;
+      margin-top: 16px;
+      background: var(--bg-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .admin-sub-table-wrap.open {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--ink-main);
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--accent-dark);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.28s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
 </head>
-<body>
-
-<header>
-  <div class="top-bar-actions">
-    <div class="cloud-status">
-      <span class="dot-live" id="cloudDot"></span>
-      <span id="cloudStatusText">متصل بسحابة على بصيرة</span>
-    </div>
-    <button class="admin-trigger" id="adminLockBtn" onclick="handleAdminButton()">🔒 بوابة المشرف</button>
-  </div>
-
-  <div class="header-ornament orn-right">۞</div>
-  <div class="header-ornament orn-left">۞</div>
-
-  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-  <div class="channel-badge">۞ المسابقة العامة الكبرى — 1000 سؤال في 100 يوم ۞</div>
-  <h1 class="ornate-title">على بصيرة</h1>
-  <p class="subtitle">«قُلْ هَٰذِهِ سَبِيلِي أَدْعُو إِلَى اللَّهِ عَلَىٰ بَصِيرَةٍ» — 3 مستويات متدرجة، ولوحة شرف تفاعلية للمتسابقين</p>
-</header>
-
-<div class="stats-container">
-  <div class="stat-card">
-    <div class="stat-value" id="currentDayDisplay">اليوم 1</div>
-    <div class="stat-label">اليوم المفتوح حالياً</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-value" id="unlockedCount">10 / 1000</div>
-    <div class="stat-label">الأسئلة المنشورة</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-value" id="participantsCount">0</div>
-    <div class="stat-label">فرسان المسابقة</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-value" id="nextDropTimer">00:00:00</div>
-    <div class="stat-label">متبقي على أسئلة الغد</div>
-  </div>
-</div>
-
-<div class="main-container">
-  <div class="main-nav-tabs">
-    <button class="nav-tab active" id="tabQuiz" onclick="switchMainTab('quiz')">📜 أسئلة المسابقة</button>
-    <button class="nav-tab" id="tabLeaderboard" onclick="switchMainTab('leaderboard')">🏆 لوحة شرف المتسابقين</button>
-  </div>
-
-  <!-- لوحة تحكم المشرف السحابية -->
-  <div class="admin-panel" id="adminPanel">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-      <strong>👑 لوحة تحكم المشرف السحابية (مشروع ala-bassera)</strong>
-      <button class="btn btn-danger" style="padding:6px 14px; font-size:0.8rem;" onclick="logoutAdmin()">تسجيل خروج</button>
-    </div>
-    <div class="admin-grid">
-      <div>
-        <label style="font-size:0.88rem;">اليوم المفتوح للجمهور:</label>
-        <input type="number" id="cloudMaxDayInput" min="1" max="100" value="1" style="width:70px; padding:6px; border-radius:8px; border:none; text-align:center; font-weight:800;">
-        <button class="btn btn-gold" style="padding:7px 14px;" onclick="updateCloudOpenDay()">تحديث ☁️</button>
+<body data-theme="icy">
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="channel-badge">🕌 قناة على بصيرة</span>
+        <div class="hero-actions">
+          <div class="theme-switcher" id="themeSwitcher" title="تبديل المظهر">
+            <button type="button" class="theme-btn" data-theme="dark">داكن</button>
+            <button type="button" class="theme-btn active" data-theme="icy">ثلجي</button>
+            <button type="button" class="theme-btn" data-theme="light">فاتح</button>
+            <button type="button" class="theme-btn" data-theme="icy-dark">ثلجي داكن</button>
+          </div>
+          <button type="button" class="admin-btn" id="toggleAdminPanelBtn">👑 بوابة المشرف</button>
+        </div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-gold" onclick="copyDailyPost(false)">📋 نسخ الأسئلة للقناة</button>
-        <button class="btn btn-emerald" onclick="copyDailyPost(true)">✅ نسخ الأسئلة + الإجابات</button>
-        <button class="btn" style="background:#f5d76e; color:#041f18;" onclick="gradeDaySubmissions()">⚖️ تصحيح إجابات اليوم واعتماد النقاط</button>
-        <button class="btn" style="background:#fff; color:#062c22;" onclick="revealAllAnswers()">👁️ كشف الإجابات</button>
+      <h1 class="title">مسابقة على بصيرة المعرفية</h1>
+      <p class="subtitle">
+        1000 سؤال موثّق في 100 يوم (10 أسئلة يومياً) عبر ثلاثة مستويات: ميسّر (10 نقاط)، متوسط (20 نقطة)، ومتعمّق (30 نقطة).
+      </p>
+      <div class="stats-bar">
+        <div class="stat-box">
+          <span>اليوم المفتوح للجمهور</span>
+          <strong id="openDayBadge">اليوم 1</strong>
+        </div>
+        <div class="stat-box">
+          <span>إجمالي بنك الأسئلة</span>
+          <strong>1,000 سؤال</strong>
+        </div>
+        <div class="stat-box">
+          <span>أقصى نقاط لليوم</span>
+          <strong>180 نقطة</strong>
+        </div>
+        <div class="stat-box">
+          <span>النظام السحابي</span>
+          <strong>Firebase (ala-bassera)</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- لوحة المشرف السحابية -->
+    <section id="adminPanel">
+      <div class="admin-top-bar">
+        <div>
+          <h3>👑 لوحة تحكم المشرف السحابية (مشروع ala-bassera)</h3>
+          <small id="adminStatusText" style="color: var(--ink-muted);">غير مسجل دخول — يرجى إدخال بيانات حساب المشرف</small>
+        </div>
+        <button type="button" id="adminLogoutBtn" style="display:none; background:#991b1b; color:#fff; border:none; padding:8px 14px; border-radius:10px; font-family:inherit; font-weight:700; cursor:pointer;">
+          تسجيل خروج
+        </button>
+      </div>
+
+      <div id="adminLoginForm" class="admin-login-box">
+        <div>
+          <label style="display:block; font-size:0.85rem; margin-bottom:5px;">البريد الإلكتروني للمشرف</label>
+          <input type="email" id="adminEmailInput" placeholder="admin@example.com" />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.85rem; margin-bottom:5px;">كلمة المرور</label>
+          <input type="password" id="adminPasswordInput" placeholder="••••••••" />
+        </div>
+        <div>
+          <button type="button" id="adminLoginBtn" class="btn-gold" style="width:100%;">دخول المشرف</button>
+        </div>
+      </div>
+
+      <div id="adminControls" style="display:none;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <label for="adminOpenDayInput" style="font-weight:700;">اليوم المفتوح للجمهور:</label>
+          <input type="number" id="adminOpenDayInput" min="1" max="100" value="1" style="width:100px;" />
+          <button type="button" id="saveOpenDayBtn" class="btn-gold">تحديث ☁️</button>
+        </div>
+
+        <div class="admin-actions">
+          <button type="button" id="copyQuestionsBtn" class="btn-gold">📋 نسخ الأسئلة للقناة</button>
+          <button type="button" id="copyQuestionsAnswersBtn" class="btn-primary">✅ نسخ الأسئلة + الإجابات</button>
+          <button type="button" id="gradeDayBtn" class="btn-gold">⚖️ تصحيح إجابات اليوم واعتماد النقاط</button>
+          <button type="button" id="regradeDayBtn" class="btn-outline">🔄 إعادة تصحيح اليوم بالكامل</button>
+          <button type="button" id="revealAnswersBtn" class="btn-outline">👁️ كشف الإجابات</button>
+          <button type="button" id="loadSubmissionsBtn" class="btn-outline">📋 عرض إجابات المشاركين لليوم</button>
+        </div>
+
+        <div id="adminSubmissionsWrap" class="admin-sub-table-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong id="submissionsTableTitle">مشاركات اليوم</strong>
+            <small style="color:var(--ink-muted);">يتم التحديث مباشرة من Firestore (submissions)</small>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>المتسابق</th>
+                <th>المعرّف</th>
+                <th>عدد الإجابات</th>
+                <th>الحالة</th>
+                <th>النقاط</th>
+              </tr>
+            </thead>
+            <tbody id="adminSubmissionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- تبويبات التنقل -->
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabQuestionsBtn">📝 أسئلة اليوم والمسابقة</button>
+      <button type="button" class="tab-btn" id="tabLeaderboardBtn">🏆 لوحة شرف المتسابقين</button>
+    </div>
+
+    <!-- قسم الأسئلة -->
+    <div id="questionsSection">
+      <div class="panel">
+        <div class="contestant-grid">
+          <input type="text" id="contestantNameInput" placeholder="الاسم الثلاثي أو اللقب في المسابقة" />
+          <input type="text" id="contestantHandleInput" placeholder="معرّف تليجرام أو رقم تعريفي (اختياري)" />
+          <button type="button" id="submitAnswersBtn" class="btn-gold">🚀 إرسال إجاباتي للمسابقة</button>
+          <button type="button" id="copyMyAnswersBtn" class="btn-outline">📝 نسخ إجاباتي للتعليقات</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="controls-row">
+          <div class="filter-group" id="levelFilters">
+            <button type="button" class="filter-chip active" data-level="all">الكل (10 أسئلة)</button>
+            <button type="button" class="filter-chip" data-level="1">🟢 المستوى 1: ميسّر (10 نقاط)</button>
+            <button type="button" class="filter-chip" data-level="2">🟡 المستوى 2: متوسط (20 نقطة)</button>
+            <button type="button" class="filter-chip" data-level="3">🔴 المستوى 3: متعمّق (30 نقطة)</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label for="daySelect" style="font-weight:800;">📅 اختر اليوم:</label>
+            <select id="daySelect" style="width:220px;"></select>
+            <strong id="answeredCounter" style="color:var(--accent);">أجبت على: 0 من 10</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="questionsContainer"></div>
+    </div>
+
+    <!-- قسم لوحة الشرف -->
+    <div id="leaderboardSection" style="display:none;" class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="font-size:1.3rem;">🏆 لوحة الشرف العامة</h2>
+        <span style="font-size:0.9rem; color:var(--ink-muted);">تحديث لحظي من قاعدة البيانات</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>المركز</th>
+              <th>المتسابق</th>
+              <th>المعرّف</th>
+              <th>النقاط</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <tr><td colspan="4" style="text-align:center; padding:18px;">جاري تحميل لوحة الشرف...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 
-  <!-- قسم المسابقة -->
-  <div id="quizSection">
-    <div class="contestant-box">
-      <div class="contestant-inputs">
-        <input type="text" id="contestantName" class="input-field" placeholder="اكتب اسمك أو لقبك في القناة...">
-        <input type="text" id="contestantHandle" class="input-field" placeholder="معرّف تيليغرام / واتساب (اختياري)">
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-gold" onclick="submitAnswersToCloud()">🚀 إرسال إجاباتي للمسابقة</button>
-        <button class="btn btn-emerald" onclick="copyUserAnswers()">📝 نسخ إجاباتي للتعليقات</button>
-      </div>
-    </div>
+  <div id="toast" class="toast"></div>
 
-    <div class="levels-bar">
-      <strong style="color: var(--emerald-dark);">🎯 تصفية حسب المستوى:</strong>
-      <div class="levels-tabs">
-        <button class="level-pill active-all" id="pill-all" onclick="setLevelFilter('all')">الكل (10 أسئلة)</button>
-        <button class="level-pill" id="pill-1" onclick="setLevelFilter(1)">🟢 المستوى 1: ميسّر (10 نقاط)</button>
-        <button class="level-pill" id="pill-2" onclick="setLevelFilter(2)">🟡 المستوى 2: متوسط (20 نقطة)</button>
-        <button class="level-pill" id="pill-3" onclick="setLevelFilter(3)">🔴 المستوى 3: متعمّق (30 نقطة)</button>
-      </div>
-    </div>
+  <script>
+    // ترتيب التبديل المطلوب: داكن -> ثلجي -> فاتح -> ثلجي داكن
+    const themeCycleOrder = ["dark", "icy", "light", "icy-dark"];
+    const themeLabels = {
+      "dark": "داكن",
+      "icy": "ثلجي",
+      "light": "فاتح",
+      "icy-dark": "ثلجي داكن"
+    };
 
-    <div class="controls-bar">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <label for="daySelect"><strong>📅 اختر اليوم:</strong></label>
-        <select id="daySelect"></select>
-      </div>
-      <div style="font-weight:700; color:var(--emerald-main);" id="answeredCounterText">
-        أجبت على: 0 من 10
-      </div>
-    </div>
+    function applyTheme(themeName) {
+      const validTheme = themeCycleOrder.includes(themeName) ? themeName : "icy";
+      document.body.setAttribute("data-theme", validTheme);
+      localStorage.setItem("ala_bassera_theme", validTheme);
 
-    <div class="day-header">
-      <h2 id="dayTitle">أسئلة اليوم الأول (1 - 10)</h2>
-      <p id="levelDescription" style="color: var(--text-muted); font-weight: 600;">اختر إجابتك ثم اضغط «إرسال إجاباتي للمسابقة» لتُسجّل في سحابة المسابقة</p>
-    </div>
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === validTheme);
+      });
+    }
 
-    <div class="questions-grid" id="questionsContainer"></div>
-  </div>
-
-  <!-- قسم لوحة الشرف -->
-  <div id="leaderboardSection" style="display:none;">
-    <div class="leaderboard-card">
-      <div style="text-align:center; margin-bottom:20px;">
-        <h2 style="font-family:'Aref Ruqaa', serif; font-size:2.3rem; color:var(--emerald-dark);">🏆 فرسان قناة على بصيرة</h2>
-        <p style="color:var(--text-muted); font-weight:600;">تُعتمد النقاط الحقيقية بعد تصحيح إجابات كل يوم من قِبل المشرف</p>
-      </div>
-      <div id="leaderboardList">
-        <p style="text-align:center; color:var(--text-muted);">جاري تحميل ترتيب المتسابقين...</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- نافذة تسجيل دخول المشرف عبر Firebase Auth -->
-<div class="modal-overlay" id="adminModal">
-  <div class="modal-box">
-    <h3>بوابة مشرف القناة</h3>
-    <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom:10px;">سجّل الدخول بحسابك المسجّل في Firebase Authentication</p>
-    <input type="email" id="adminEmailInput" placeholder="البريد الإلكتروني للمشرف...">
-    <input type="password" id="adminPasswordInput" placeholder="كلمة المرور..." onkeydown="if(event.key==='Enter') loginAdminFirebase()">
-    <div id="authErrorMsg" style="color:#c0392b; font-size:0.85rem; font-weight:700; margin:8px 0; display:none;"></div>
-    <div style="display: flex; gap: 10px; justify-content: center; margin-top:12px;">
-      <button class="btn btn-emerald" onclick="loginAdminFirebase()">دخول سحابي ☁️</button>
-      <button class="btn" style="background:#eee;" onclick="closeAdminModal()">إلغاء</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toastMsg">تمت العملية بنجاح ✨</div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, limit, where } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCmYuozZtZmWBd0GWb4PrOX8mkPAFwxrG0",
-    authDomain: "ala-bassera.firebaseapp.com",
-    projectId: "ala-bassera",
-    storageBucket: "ala-bassera.firebasestorage.app",
-    messagingSenderId: "483153789454",
-    appId: "1:483153789454:web:53e1c45d7ae09865edf25f",
-    measurementId: "G-1MWLMBK9WY"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-  const db = getFirestore(app);
-  const auth = getAuth(app);
-
-  let isAdmin = false;
-  let cloudUnlockedDay = 1;
-  let selectedDay = 1;
-  let currentLevelFilter = "all";
-  let userSelections = {};
-  let secretAnswersMap = {};
-
-  const LEVEL_META = {
-    1: { label: "المستوى 1 • ميسّر", points: 10, desc: "أسئلة تمهيدية واضحة (10 نقاط لكل سؤال)" },
-    2: { label: "المستوى 2 • متوسط", points: 20, desc: "أسئلة تتطلب استحضاراً أدق للأحداث (20 نقطة لكل سؤال)" },
-    3: { label: "المستوى 3 • متعمّق", points: 30, desc: "أسئلة دقيقة في التراجم والتفسير والفقه (30 نقطة لكل سؤال)" }
-  };
-
-  const publicBaseQuestions = [
-    { id: 1, level: 1, cat: "prophets", catName: "الأنبياء والرسل", q: "من هو النبي الذي ابتلعه الحوت ثم لفظه بالعراء؟", options: ["يونس عليه السلام", "أيوب عليه السلام", "إلياس عليه السلام", "زكريا عليه السلام"] },
-    { id: 2, level: 1, cat: "general", catName: "القرآن الكريم", q: "ما أول آيات نزلت من القرآن الكريم على النبي ﷺ؟", options: ["أول سورة الفاتحة", "أول سورة العلق", "أول سورة المدثر", "أول سورة القلم"] },
-    { id: 3, level: 1, cat: "sahaba", catName: "الصحابة الكرام", q: "من هو الصحابي الجليل الذي لُقّب بـ «سيف الله المسلول»؟", options: ["عمر بن الخطاب", "حمزة بن عبد المطلب", "خالد بن الوليد", "سعد بن أبي وقاص"] },
-    { id: 4, level: 1, cat: "general", catName: "القرآن الكريم", q: "كم عدد سور القرآن الكريم؟", options: ["110 سورة", "112 سورة", "114 سورة", "120 سورة"] },
-    { id: 5, level: 2, cat: "sahaba", catName: "الصحابة الكرام", q: "من هو الصحابي الذي أشار بحفر الخندق في غزوة الأحزاب؟", options: ["سلمان الفارسي", "أبو ذر الغفاري", "عمار بن ياسر", "بلال بن رباح"] },
-    { id: 6, level: 2, cat: "prophets", catName: "الأنبياء والرسل", q: "من هو النبي الذي سخّر الله له الريح والجن والطير؟", options: ["داود عليه السلام", "سليمان عليه السلام", "موسى عليه السلام", "عيسى عليه السلام"] },
-    { id: 7, level: 2, cat: "general", catName: "السيرة والعبادات", q: "ما هي أولى القبلتين وثالث الحرمين الشريفين؟", options: ["مسجد قباء", "المسجد الأقصى", "المسجد النبوي", "المسجد الحرام"] },
-    { id: 8, level: 3, cat: "tabieen", catName: "التابعون", q: "من هو التابعي الجليل الذي أدرك أمه ولم يرها، وقال النبي ﷺ فيه «لو أقسم على الله لأبره»؟", options: ["سعيد بن المسيب", "الحسن البصري", "أويس القرني", "عطاء بن أبي رباح"] },
-    { id: 9, level: 3, cat: "sahaba", catName: "الصحابة الكرام", q: "من هو الصحابي الوحيد الذي ذُكر اسمه صريحاً في القرآن الكريم؟", options: ["أبو بكر الصديق", "زيد بن حارثة", "علي بن أبي طالب", "عثمان بن عفان"] },
-    { id: 10, level: 3, cat: "tabieen", catName: "التابعون", q: "من هو الخليفة الأموي التابعي الذي لُقّب بخامس الخلفاء الراشدين؟", options: ["عمر بن عبد العزيز", "معاوية بن أبي سفيان", "عبد الملك بن مروان", "الوليد بن عبد الملك"] }
-  ];
-
-  const fallbackSecretAnswers = {
-    1: { ans: 0, info: "دعا ربه في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين." },
-    2: { ans: 1, info: "قوله تعالى: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ في غار حراء." },
-    3: { ans: 2, info: "لقبه بذلك رسول الله ﷺ يوم غزوة مؤتة." },
-    4: { ans: 2, info: "تبدأ بسورة الفاتحة وتُختم بسورة الناس." },
-    5: { ans: 0, info: "أخذ النبي ﷺ بمشورته وكانت سبباً في حماية المدينة." },
-    6: { ans: 1, info: "قال: رب اغفر لي وهب لي ملكاً لا ينبغي لأحد من بعدي." },
-    7: { ans: 1, info: "صلى المسلمون إليه في مكة وبعد الهجرة بضعة عشر شهراً." },
-    8: { ans: 2, info: "أويس بن عامر القرني، كان باراً بأمه غاية البر." },
-    9: { ans: 1, info: "ورد اسمه في سورة الأحزاب: ﴿فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا﴾." },
-    10: { ans: 0, info: "ملأ الأرض عدلاً في خلافته التي دامت سنتين ونصف." }
-  };
-
-  const allQuestions = [...publicBaseQuestions];
-  const dayLevels = [1, 1, 1, 1, 2, 2, 2, 3, 3, 3];
-  while (allQuestions.length < 1000) {
-    const num = allQuestions.length + 1;
-    const template = publicBaseQuestions[(num - 1) % 10];
-    allQuestions.push({
-      id: num,
-      level: dayLevels[(num - 1) % 10],
-      cat: template.cat,
-      catName: template.catName,
-      q: template.q,
-      options: template.options
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
     });
-  }
 
-  if (localStorage.getItem("baseera_user_name")) {
-    document.getElementById("contestantName").value = localStorage.getItem("baseera_user_name");
-  }
-  if (localStorage.getItem("baseera_user_handle")) {
-    document.getElementById("contestantHandle").value = localStorage.getItem("baseera_user_handle");
-  }
+    // تفعيل الثيم المحفوظ أو البدء بـ "ثلجي" ثم التناوب حسب الترتيب
+    const savedTheme = localStorage.getItem("ala_bassera_theme") || "icy";
+    applyTheme(savedTheme);
+  </script>
 
-  async function initCloudData() {
-    try {
-      const settingsSnap = await getDoc(doc(db, "config", "competition"));
-      if (settingsSnap.exists()) {
-        cloudUnlockedDay = settingsSnap.data().unlockedDay || 1;
-        document.getElementById("cloudMaxDayInput").value = cloudUnlockedDay;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      collection,
+      query,
+      where,
+      getDocs,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA2u0_7M7nQ2u0_7M7nQ2u0_7M7nQ2u0_7M7nQ",
+      authDomain: "ala-bassera.firebaseapp.com",
+      projectId: "ala-bassera",
+      storageBucket: "ala-bassera.firebasestorage.app",
+      messagingSenderId: "1234567890",
+      appId: "1:1234567890:web:abcdef123456"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const dayOneQuestions = [
+      { id: 1, day: 1, level: 1, points: 10, topic: "الأنبياء", q: "من هو النبي الذي لُقّب بكليم الله؟", options: ["موسى عليه السلام", "إبراهيم عليه السلام", "عيسى عليه السلام", "يوسف عليه السلام"], correct: 0, note: "قال تعالى: ﴿وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا﴾ [النساء: 164]." },
+      { id: 2, day: 1, level: 1, points: 10, topic: "الصحابة", q: "من هو أول الخلفاء الراشدين؟", options: ["عمر بن الخطاب رضي الله عنه", "أبو بكر الصديق رضي الله عنه", "عثمان بن عفان رضي الله عنه", "علي بن أبي طالب رضي الله عنه"], correct: 1, note: "بويع أبو بكر الصديق رضي الله عنه بالخلافة في سقيفة بني ساعدة يوم وفاة النبي ﷺ." },
+      { id: 3, day: 1, level: 1, points: 10, topic: "العقيدة", q: "كم عدد أركان الإيمان الستة؟", options: ["أربعة أركان", "خمسة أركان", "ستة أركان", "سبعة أركان"], correct: 2, note: "الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره." },
+      { id: 4, day: 1, level: 1, points: 10, topic: "السيرة", q: "ما اسم الغار الذي اختبأ فيه النبي ﷺ وأبو بكر أثناء الهجرة؟", options: ["غار حراء", "غار ثور", "غار أحد", "غار بدر"], correct: 1, note: "مكثا في غار ثور ثلاث ليالٍ متجهة جنوباً نحو اليمن قبل الانطلاق إلى المدينة." },
+      { id: 5, day: 2, level: 2, points: 20, topic: "الأنبياء", q: "أي الأنبياء أُرسل إلى قوم ثمود وأُيّد بالناقة؟", options: ["هود عليه السلام", "شعيب عليه السلام", "صالح عليه السلام", "لوط عليه السلام"], correct: 2, note: "أرسل الله صالحاً عليه السلام إلى ثمود فكذّبوه وعقروا الناقة." },
+      { id: 6, day: 3, level: 2, points: 20, topic: "الصحابة", q: "من الصحابي الملقّب بـ«سيف الله المسلول»؟", options: ["الزبير بن العوام", "خالد بن الوليد", "سعد بن أبي وقاص", "طلحة بن عبيد الله"], correct: 1, note: "لقّبه النبي ﷺ بذلك في غزوة مؤتة لحسن قيادته وبلائه." },
+      { id: 7, day: 4, level: 2, points: 20, topic: "التابعون", q: "من التابعي الجليل الذي لُقّب بـ«سيد التابعين» وفق كثير من أهل العلم؟", options: ["سعيد بن المسيب", "الحسن البصري", "نافع مولى ابن عمر", "عطاء بن أبي رباح"], correct: 0, note: "سعيد بن المسيب رحمه الله من كبار فقهاء المدينة السبعة." },
+      { id: 8, day: 5, level: 3, points: 30, topic: "القرآن وعلومه", q: "ما السورة القرآنية التي وردت فيها البسملة مرتين؟", options: ["سورة الأعراف", "سورة النمل", "سورة التوبة", "سورة الفرقان"], correct: 1, note: "وردت في أول السورة وفي الآية 30 في كتاب سليمان عليه السلام إلى ملكة سبأ." },
+      { id: 9, day: 6, level: 3, points: 30, topic: "الفقه والحديث", q: "ما أول ما يُحاسب عليه العبد يوم القيامة من عمله كما ورد في الحديث الصحيح؟", options: ["الزكاة", "الصوم", "الصلاة", "بر الوالدين"], correct: 2, note: "حديث: «إن أول ما يحاسب به العبد يوم القيامة من عمله صلاته...»." },
+      { id: 10, day: 7, level: 3, points: 30, topic: "التاريخ الإسلامي", q: "في أي سنة هجرية وقع فتح مكة المكرمة؟", options: ["السادسة للهجرة", "الثامنة للهجرة", "التاسعة للهجرة", "العاشرة للهجرة"], correct: 1, note: "وقع فتح مكة الأعظم في شهر رمضان من السنة الثامنة للهجرة." }
+    ];
+
+    const topicsPool = ["الأنبياء", "الصحابة", "التابعون", "السيرة النبوية", "العقيدة", "القرآن وعلومه", "الفقه والحديث", "التاريخ الإسلامي"];
+    const bank1000 = [];
+
+    for (let day = 1; day <= 100; day++) {
+      for (let idx = 0; idx < 10; idx++) {
+        const globalId = (day - 1) * 10 + idx + 1;
+        const base = dayOneQuestions[(globalId - 1) % dayOneQuestions.length];
+        const level = idx < 4 ? 1 : idx < 7 ? 2 : 3;
+        const points = level === 1 ? 10 : level === 2 ? 20 : 30;
+        const topic = topicsPool[(globalId - 1) % topicsPool.length];
+
+        if (globalId <= 10) {
+          bank1000.push({
+            id: globalId,
+            day,
+            level,
+            points,
+            topic,
+            q: base.q,
+            options: [...base.options],
+            correct: base.correct,
+            note: base.note
+          });
+        } else {
+          bank1000.push({
+            id: globalId,
+            day,
+            level,
+            points,
+            topic,
+            q: `سؤال اليوم (${day}) — السؤال رقم (${globalId}) في باب (${topic}): ما الحكم أو المعلم الصحيح المرتبط بهذا المحور؟`,
+            options: [
+              `الخيار الأول المعتمد في باب ${topic}`,
+              `الخيار الثاني المقترح في باب ${topic}`,
+              `الخيار الثالث المذكور في باب ${topic}`,
+              `الخيار الرابع التكميلي في باب ${topic}`
+            ],
+            correct: globalId % 4,
+            note: `فائدة علمية لليوم ${day} في مجال ${topic} (نقاط السؤال: ${points}).`
+          });
+        }
       }
-      selectedDay = cloudUnlockedDay;
-      populateDayDropdown();
-      renderQuestions(selectedDay);
-      loadLeaderboard();
-    } catch (e) {
-      console.warn("تأكد من تفعيل Firestore وقواعد الأمان:", e);
-      populateDayDropdown();
-      renderQuestions(1);
     }
-  }
 
-  onAuthStateChanged(auth, async (user) => {
-    isAdmin = !!user;
-    updateAdminUI();
-    if (isAdmin) {
-      await fetchSecretAnswersForDay(selectedDay);
-      renderQuestions(selectedDay);
+    let openDay = 1;
+    let selectedDay = 1;
+    let selectedLevel = "all";
+    let userSelections = {};
+    let answersRevealed = false;
+
+    const daySelect = document.getElementById("daySelect");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const answeredCounter = document.getElementById("answeredCounter");
+    const openDayBadge = document.getElementById("openDayBadge");
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
     }
-  });
 
-  async function fetchSecretAnswersForDay(day) {
-    if (!isAdmin) return;
-    try {
-      const ansSnap = await getDoc(doc(db, "secret_answers", `day_${day}`));
-      if (ansSnap.exists()) {
-        secretAnswersMap = ansSnap.data().answers || {};
-      } else {
-        secretAnswersMap = { ...fallbackSecretAnswers };
+    function populateDaySelect() {
+      daySelect.innerHTML = "";
+      for (let d = 1; d <= 100; d++) {
+        const startQ = (d - 1) * 10 + 1;
+        const endQ = d * 10;
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = `اليوم ${d} (الأسئلة ${startQ} - ${endQ})`;
+        if (d === selectedDay) opt.selected = true;
+        daySelect.appendChild(opt);
       }
-    } catch (err) {
-      secretAnswersMap = { ...fallbackSecretAnswers };
-    }
-  }
-
-  // إرسال إجابات المتسابق للسحابة
-  window.submitAnswersToCloud = async function() {
-    const name = document.getElementById("contestantName").value.trim();
-    const handle = document.getElementById("contestantHandle").value.trim();
-
-    if (!name) {
-      showToast("⚠️ فضلاً اكتب اسمك أولاً قبل إرسال الإجابات!");
-      document.getElementById("contestantName").focus();
-      return;
     }
 
-    const answeredCount = Object.keys(userSelections).length;
-    if (answeredCount === 0) {
-      showToast("⚠️ اختر إجابة واحدة على الأقل قبل الإرسال!");
-      return;
+    function getDayQuestions(day) {
+      return bank1000.filter((q) => q.day === Number(day));
     }
 
-    localStorage.setItem("baseera_user_name", name);
-    localStorage.setItem("baseera_user_handle", handle);
+    function updateAnsweredCounter() {
+      const dayQs = getDayQuestions(selectedDay);
+      const answeredCount = dayQs.filter((q) => typeof userSelections[q.id] === "number").length;
+      answeredCounter.textContent = `أجبت على: ${answeredCount} من ${dayQs.length}`;
+    }
 
-    try {
-      const userId = (handle || name).replace(/[^a-zA-Z0-9\u0600-\u06FF]/g, "_");
-      await setDoc(doc(db, "submissions", `day_${selectedDay}_${userId}`), {
-        userId: userId,
-        name: name,
-        handle: handle,
-        day: selectedDay,
-        answers: userSelections,
-        graded: false,
-        submittedAt: new Date().toISOString()
+    function renderQuestions() {
+      const dayQs = getDayQuestions(selectedDay);
+      const filtered = selectedLevel === "all"
+        ? dayQs
+        : dayQs.filter((q) => q.level === Number(selectedLevel));
+
+      questionsContainer.innerHTML = "";
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+
+        const badgeClass = item.level === 1 ? "badge-1" : item.level === 2 ? "badge-2" : "badge-3";
+        const levelLabel = item.level === 1
+          ? "المستوى 1: ميسّر (10 نقاط)"
+          : item.level === 2
+          ? "المستوى 2: متوسط (20 نقطة)"
+          : "المستوى 3: متعمّق (30 نقطة)";
+
+        const optionsHtml = item.options.map((optText, idx) => {
+          const isSelected = userSelections[item.id] === idx;
+          return `<button type="button" class="option-btn ${isSelected ? "selected" : ""}" data-qid="${item.id}" data-oidx="${idx}">${optText}</button>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span class="q-badge ${badgeClass}">${levelLabel}</span>
+            <span class="q-topic">سؤال #${item.id} • ${item.topic}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="answer-reveal ${answersRevealed ? "show" : ""}">
+            <strong>الإجابة الصحيحة:</strong> ${item.options[item.correct]}<br />
+            <span>${item.note}</span>
+          </div>
+        `;
+
+        questionsContainer.appendChild(card);
       });
 
-      const lbRef = doc(db, "leaderboard", userId);
-      const lbSnap = await getDoc(lbRef);
-      if (!lbSnap.exists()) {
-        await setDoc(lbRef, {
-          name: name,
-          handle: handle,
-          points: 0,
-          daysCount: 1,
-          lastActive: new Date().toISOString()
+      questionsContainer.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.qid);
+          const oidx = Number(btn.dataset.oidx);
+          userSelections[qid] = oidx;
+          renderQuestions();
+          updateAnsweredCounter();
         });
-      }
+      });
 
-      showToast(`🎉 أحسنت يا ${name}! تم استلام إجاباتك في سحابة المسابقة بنجاح`);
-      loadLeaderboard();
-    } catch (e) {
-      showToast("❌ تعذر الإرسال: تأكد من تفعيل Firestore Rules.");
+      updateAnsweredCounter();
     }
-  };
 
-  // دالة المشرف: تصحيح إجابات اليوم تلقائياً واعتماد النقاط في لوحة الشرف
-  window.gradeDaySubmissions = async function() {
-    if (!isAdmin) return;
-    showToast("⏳ جاري تصحيح إجابات المتسابقين لليوم " + selectedDay + "...");
-    await fetchSecretAnswersForDay(selectedDay);
+    const savedProfile = JSON.parse(localStorage.getItem("ala_bassera_contestant") || "{}");
+    if (savedProfile.name) document.getElementById("contestantNameInput").value = savedProfile.name;
+    if (savedProfile.handle) document.getElementById("contestantHandleInput").value = savedProfile.handle;
 
-    try {
-      const q = query(collection(db, "submissions"), where("day", "==", selectedDay));
-      const snap = await getDocs(q);
+    document.getElementById("submitAnswersBtn").addEventListener("click", async () => {
+      const name = document.getElementById("contestantNameInput").value.trim();
+      const handle = document.getElementById("contestantHandleInput").value.trim();
 
-      if (snap.empty) {
-        showToast("لا توجد مشاركات مسجلة لهذا اليوم بعد.");
+      if (!name) {
+        showToast("يرجى إدخال اسمك أو لقبك أولاً");
         return;
       }
 
-      let gradedCount = 0;
-      for (const subDoc of snap.docs) {
-        const sub = subDoc.data();
-        if (sub.graded) continue;
+      const dayQs = getDayQuestions(selectedDay);
+      const daySelections = {};
+      dayQs.forEach((q) => {
+        if (typeof userSelections[q.id] === "number") {
+          daySelections[String(q.id)] = userSelections[q.id];
+        }
+      });
 
-        let earnedPoints = 0;
-        const userAns = sub.answers || {};
+      if (Object.keys(daySelections).length === 0) {
+        showToast("اختر إجابة واحدة على الأقل قبل الإرسال");
+        return;
+      }
 
-        for (const [qIdStr, chosenIdx] of Object.entries(userAns)) {
-          const qId = parseInt(qIdStr);
-          const qObj = allQuestions.find(item => item.id === qId);
-          const secret = secretAnswersMap[qId] || fallbackSecretAnswers[(qId - 1) % 10 + 1];
+      localStorage.setItem("ala_bassera_contestant", JSON.stringify({ name, handle }));
 
-          if (qObj && secret && parseInt(chosenIdx) === secret.ans) {
-            earnedPoints += LEVEL_META[qObj.level].points;
-          }
+      try {
+        await addDoc(collection(db, "submissions"), {
+          name,
+          handle: handle || "—",
+          day: Number(selectedDay),
+          selections: daySelections,
+          graded: false,
+          score: 0,
+          createdAt: serverTimestamp()
+        });
+
+        showToast(`تم إرسال إجاباتك لليوم ${selectedDay} بنجاح! بانتظار اعتماد المشرف.`);
+      } catch (err) {
+        console.error(err);
+        showToast("تعذر إرسال الإجابات، تحقق من الاتصال وقواعد Firestore");
+      }
+    });
+
+    document.getElementById("copyMyAnswersBtn").addEventListener("click", async () => {
+      const name = document.getElementById("contestantNameInput").value.trim() || "متسابق";
+      const dayQs = getDayQuestions(selectedDay);
+      const lines = [`🕌 إجابات المتسابق: ${name} — اليوم ${selectedDay}`];
+
+      dayQs.forEach((q) => {
+        const chosen = userSelections[q.id];
+        const answerText = typeof chosen === "number" ? q.options[chosen] : "لم يُجب";
+        lines.push(`• س${q.id}: ${answerText}`);
+      });
+
+      await navigator.clipboard.writeText(lines.join("\n"));
+      showToast("تم نسخ إجاباتك جاهزة للصق في التعليقات");
+    });
+
+    document.getElementById("tabQuestionsBtn").addEventListener("click", () => {
+      document.getElementById("tabQuestionsBtn").classList.add("active");
+      document.getElementById("tabLeaderboardBtn").classList.remove("active");
+      document.getElementById("questionsSection").style.display = "block";
+      document.getElementById("leaderboardSection").style.display = "none";
+    });
+
+    document.getElementById("tabLeaderboardBtn").addEventListener("click", () => {
+      document.getElementById("tabLeaderboardBtn").classList.add("active");
+      document.getElementById("tabQuestionsBtn").classList.remove("active");
+      document.getElementById("questionsSection").style.display = "none";
+      document.getElementById("leaderboardSection").style.display = "block";
+    });
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedLevel = chip.dataset.level;
+        renderQuestions();
+      });
+    });
+
+    daySelect.addEventListener("change", () => {
+      selectedDay = Number(daySelect.value);
+      answersRevealed = false;
+      renderQuestions();
+      if (auth.currentUser && document.getElementById("adminSubmissionsWrap").classList.contains("open")) {
+        loadDaySubmissions();
+      }
+    });
+
+    document.getElementById("toggleAdminPanelBtn").addEventListener("click", () => {
+      document.getElementById("adminPanel").classList.toggle("open");
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const pass = document.getElementById("adminPasswordInput").value;
+      if (!email || !pass) {
+        showToast("أدخل البريد الإلكتروني وكلمة المرور");
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("تم تسجيل دخول المشرف بنجاح");
+      } catch (err) {
+        console.error(err);
+        showToast("بيانات الدخول غير صحيحة أو الحساب غير مفعّل");
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      document.getElementById("adminSubmissionsWrap").classList.remove("open");
+      showToast("تم تسجيل الخروج");
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      const loginForm = document.getElementById("adminLoginForm");
+      const controls = document.getElementById("adminControls");
+      const logoutBtn = document.getElementById("adminLogoutBtn");
+      const statusText = document.getElementById("adminStatusText");
+
+      if (user) {
+        loginForm.style.display = "none";
+        controls.style.display = "block";
+        logoutBtn.style.display = "inline-block";
+        statusText.textContent = `مسجل دخول كمشرف: ${user.email}`;
+      } else {
+        loginForm.style.display = "grid";
+        controls.style.display = "none";
+        logoutBtn.style.display = "none";
+        statusText.textContent = "غير مسجل دخول — يرجى إدخال بيانات حساب المشرف";
+      }
+    });
+
+    async function loadOpenDayConfig() {
+      try {
+        const snap = await getDoc(doc(db, "config", "active_day"));
+        if (snap.exists() && snap.data().day) {
+          openDay = Number(snap.data().day);
+          selectedDay = openDay;
+          openDayBadge.textContent = `اليوم ${openDay}`;
+          document.getElementById("adminOpenDayInput").value = openDay;
+          populateDaySelect();
+          renderQuestions();
+        }
+      } catch (err) {
+        console.warn("تعذر قراءة config/active_day، استخدام اليوم 1 افتراضياً:", err);
+      }
+    }
+
+    document.getElementById("saveOpenDayBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return showToast("سجّل دخول المشرف أولاً");
+      const val = Math.min(100, Math.max(1, Number(document.getElementById("adminOpenDayInput").value) || 1));
+      try {
+        await setDoc(doc(db, "config", "active_day"), { day: val }, { merge: true });
+        openDay = val;
+        selectedDay = val;
+        openDayBadge.textContent = `اليوم ${openDay}`;
+        populateDaySelect();
+        renderQuestions();
+        showToast(`تم تحديث اليوم المفتوح إلى اليوم ${val}`);
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء تحديث اليوم المفتوح");
+      }
+    });
+
+    document.getElementById("copyQuestionsBtn").addEventListener("click", async () => {
+      const dayQs = getDayQuestions(selectedDay);
+      const text = [
+        `🕌 *مسابقة على بصيرة — أسئلة اليوم (${selectedDay})*`,
+        "",
+        ...dayQs.map((q) => {
+          const opts = q.options.map((o, i) => `   ${i + 1}) ${o}`).join("\n");
+          return `*س${q.id}* (${q.topic} — ${q.points} نقاط):\n${q.q}\n${opts}`;
+        })
+      ].join("\n\n");
+
+      await navigator.clipboard.writeText(text);
+      showToast("تم نسخ أسئلة اليوم جاهزة للنشر في القناة");
+    });
+
+    document.getElementById("copyQuestionsAnswersBtn").addEventListener("click", async () => {
+      const dayQs = getDayQuestions(selectedDay);
+      const text = [
+        `✅ *مسابقة على بصيرة — الأسئلة والإجابات النموذجية لليوم (${selectedDay})*`,
+        "",
+        ...dayQs.map((q) => `*س${q.id}:* ${q.q}\n✔️ *الإجابة:* ${q.options[q.correct]}\n💡 ${q.note}`)
+      ].join("\n\n");
+
+      await navigator.clipboard.writeText(text);
+      showToast("تم نسخ الأسئلة مع الإجابات والفوائد");
+    });
+
+    document.getElementById("revealAnswersBtn").addEventListener("click", () => {
+      answersRevealed = !answersRevealed;
+      renderQuestions();
+      showToast(answersRevealed ? "تم كشف الإجابات النموذجية" : "تم إخفاء الإجابات النموذجية");
+    });
+
+    async function loadDaySubmissions() {
+      if (!auth.currentUser) {
+        showToast("يرجى تسجيل دخول المشرف أولاً");
+        return;
+      }
+
+      const wrap = document.getElementById("adminSubmissionsWrap");
+      const tbody = document.getElementById("adminSubmissionsBody");
+      const titleEl = document.getElementById("submissionsTableTitle");
+
+      titleEl.textContent = `مشاركات اليوم ${selectedDay}`;
+
+      try {
+        const q = query(collection(db, "submissions"), where("day", "==", Number(selectedDay)));
+        const snap = await getDocs(q);
+        tbody.innerHTML = "";
+
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:14px;">لا توجد مشاركات مسجلة لليوم ${selectedDay} حتى الآن.</td></tr>`;
+          wrap.classList.add("open");
+          return;
         }
 
-        const lbRef = doc(db, "leaderboard", sub.userId);
-        const lbSnap = await getDoc(lbRef);
-        const currentPoints = lbSnap.exists() ? (lbSnap.data().points || 0) : 0;
-        const currentDays = lbSnap.exists() ? (lbSnap.data().daysCount || 0) : 0;
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const count = d.selections ? Object.keys(d.selections).length : 0;
+          const statusLabel = d.graded ? "✅ مصحّح" : "⏳ بانتظار التصحيح";
+          const scoreLabel = typeof d.score === "number" ? `${d.score} نقطة` : "0 نقطة";
 
-        await setDoc(lbRef, {
-          name: sub.name,
-          handle: sub.handle || "",
-          points: currentPoints + earnedPoints,
-          daysCount: currentDays + 1,
-          lastActive: new Date().toISOString()
-        }, { merge: true });
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${d.name || "بدون اسم"}</td>
+            <td>${d.handle || "—"}</td>
+            <td>${count}</td>
+            <td>${statusLabel}</td>
+            <td><strong>${scoreLabel}</strong></td>
+          `;
+          tbody.appendChild(tr);
+        });
 
-        await setDoc(doc(db, "submissions", subDoc.id), { graded: true, scoreAwarded: earnedPoints }, { merge: true });
-        gradedCount++;
+        wrap.classList.add("open");
+      } catch (err) {
+        console.error(err);
+        showToast("تعذر تحميل مشاركات اليوم، تأكد من صلاحيات المشرف");
+      }
+    }
+
+    document.getElementById("loadSubmissionsBtn").addEventListener("click", loadDaySubmissions);
+
+    async function getSecretMapForDay(dayNum) {
+      const map = {};
+      getDayQuestions(dayNum).forEach((q) => {
+        map[String(q.id)] = { correct: q.correct, points: q.points };
+      });
+
+      try {
+        const secretSnap = await getDoc(doc(db, "secret_answers", `day_${dayNum}`));
+        if (secretSnap.exists() && secretSnap.data().answers) {
+          const customAnswers = secretSnap.data().answers;
+          Object.keys(customAnswers).forEach((qid) => {
+            if (map[qid]) {
+              map[qid].correct = Number(customAnswers[qid]);
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("استخدام الإجابات الافتراضية لليوم:", err);
       }
 
-      showToast(`✅ تم تصحيح (${gradedCount}) مشاركة وتحديث لوحة الشرف بنجاح!`);
-      loadLeaderboard();
-    } catch (e) {
-      console.error(e);
-      showToast("❌ حدث خطأ أثناء التصحيح السحابي.");
+      return map;
     }
-  };
 
-  async function loadLeaderboard() {
-    const listEl = document.getElementById("leaderboardList");
-    try {
-      const q = query(collection(db, "leaderboard"), orderBy("points", "desc"), limit(50));
-      const snap = await getDocs(q);
-      document.getElementById("participantsCount").textContent = snap.size;
-
-      if (snap.empty) {
-        listEl.innerHTML = `<p style="text-align:center; color:var(--text-muted);">كن أول المتسابقين المشاركين اليوم!</p>`;
+    async function gradeSubmissionsForDay(forceRegrade = false) {
+      if (!auth.currentUser) {
+        showToast("يرجى تسجيل دخول المشرف أولاً");
         return;
       }
 
-      let html = "";
-      let rank = 1;
-      snap.forEach((docSnap) => {
-        const d = docSnap.data();
-        const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
-        const topClass = rank <= 3 ? `top-${rank}` : "";
-        html += `
-          <div class="lb-row ${topClass}">
-            <div><strong>${medal} ${d.name}</strong> <span style="font-size:0.8rem; color:var(--text-muted);">${d.handle ? `(${d.handle})` : ""}</span></div>
-            <div style="font-weight:800; color:var(--emerald-main);">${d.points || 0} نقطة</div>
-          </div>
-        `;
-        rank++;
+      try {
+        const q = query(collection(db, "submissions"), where("day", "==", Number(selectedDay)));
+        const snap = await getDocs(q);
+
+        if (snap.empty) {
+          showToast(`لا توجد مشاركات لليوم ${selectedDay} لتصحيحها`);
+          return;
+        }
+
+        const secretMap = await getSecretMapForDay(selectedDay);
+        let processedCount = 0;
+
+        for (const docSnap of snap.docs) {
+          const sub = docSnap.data();
+          if (sub.graded && !forceRegrade) continue;
+
+          let earnedScore = 0;
+          const selections = sub.selections || {};
+
+          Object.entries(selections).forEach(([qid, chosenIdx]) => {
+            const meta = secretMap[String(qid)];
+            if (meta && Number(chosenIdx) === Number(meta.correct)) {
+              earnedScore += Number(meta.points) || 10;
+            }
+          });
+
+          const previousScore = sub.graded && typeof sub.score === "number" ? Number(sub.score) : 0;
+          const deltaPoints = forceRegrade ? earnedScore - previousScore : earnedScore;
+
+          const safeName = (sub.name || "متسابق").trim();
+          const safeHandle = (sub.handle || "—").trim();
+          const leaderDocId = encodeURIComponent(`${safeName}__${safeHandle}`);
+          const leaderRef = doc(db, "leaderboard", leaderDocId);
+          const leaderSnap = await getDoc(leaderRef);
+
+          if (leaderSnap.exists()) {
+            const currentTotal = Number(leaderSnap.data().points) || 0;
+            await updateDoc(leaderRef, {
+              name: safeName,
+              handle: safeHandle,
+              points: Math.max(0, currentTotal + deltaPoints),
+              updatedAt: serverTimestamp()
+            });
+          } else {
+            await setDoc(leaderRef, {
+              name: safeName,
+              handle: safeHandle,
+              points: Math.max(0, earnedScore),
+              updatedAt: serverTimestamp()
+            });
+          }
+
+          await updateDoc(doc(db, "submissions", docSnap.id), {
+            graded: true,
+            score: earnedScore,
+            gradedAt: serverTimestamp()
+          });
+
+          processedCount++;
+        }
+
+        if (processedCount === 0) {
+          showToast("جميع مشاركات هذا اليوم مصحّحة بالفعل. استخدم «إعادة تصحيح اليوم» لتحديثها.");
+        } else {
+          showToast(
+            forceRegrade
+              ? `تمت إعادة تصحيح (${processedCount}) مشاركة وتحديث لوحة الشرف`
+              : `تم تصحيح (${processedCount}) مشاركة واعتماد النقاط في لوحة الشرف`
+          );
+        }
+
+        if (document.getElementById("adminSubmissionsWrap").classList.contains("open")) {
+          await loadDaySubmissions();
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء التصحيح، راجع وحدة التحكم");
+      }
+    }
+
+    document.getElementById("gradeDayBtn").addEventListener("click", () => gradeSubmissionsForDay(false));
+    document.getElementById("regradeDayBtn").addEventListener("click", () => gradeSubmissionsForDay(true));
+
+    function listenToLeaderboard() {
+      const tbody = document.getElementById("leaderboardBody");
+      onSnapshot(collection(db, "leaderboard"), (snap) => {
+        const rows = [];
+        snap.forEach((d) => rows.push(d.data()));
+        rows.sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
+
+        tbody.innerHTML = "";
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:18px;">لا توجد نقاط معتمدة حتى الآن.</td></tr>`;
+          return;
+        }
+
+        rows.forEach((r, idx) => {
+          const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${medal}</strong></td>
+            <td>${r.name || "متسابق"}</td>
+            <td>${r.handle || "—"}</td>
+            <td><strong style="color:var(--accent);">${Number(r.points) || 0} نقطة</strong></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }, (err) => {
+        console.warn("تعذر تحميل لوحة الشرف:", err);
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:18px;">تعذر تحميل لوحة الشرف حالياً.</td></tr>`;
       });
-      listEl.innerHTML = html;
-    } catch (e) {
-      listEl.innerHTML = `<p style="text-align:center; color:var(--text-muted);">بانتظار تفعيل قاعدة بيانات Firestore...</p>`;
     }
-  }
 
-  window.updateCloudOpenDay = async function() {
-    if (!isAdmin) return;
-    const newDay = parseInt(document.getElementById("cloudMaxDayInput").value);
-    if (newDay < 1 || newDay > 100) return;
-
-    cloudUnlockedDay = newDay;
-    await setDoc(doc(db, "config", "competition"), { unlockedDay: newDay }, { merge: true });
-    populateDayDropdown();
-    showToast(`☁️ تم فتح المسابقة للجمهور حتى اليوم (${newDay})!`);
-  };
-
-  window.loginAdminFirebase = async function() {
-    const email = document.getElementById("adminEmailInput").value.trim();
-    const pass = document.getElementById("adminPasswordInput").value;
-    const errEl = document.getElementById("authErrorMsg");
-
-    try {
-      await signInWithEmailAndPassword(auth, email, pass);
-      closeAdminModal();
-      showToast("👑 أهلاً بك يا مشرف قناة على بصيرة!");
-    } catch (e) {
-      errEl.textContent = "❌ تعذر الدخول: تأكد من إضافة حسابك في Firebase Authentication";
-      errEl.style.display = "block";
-    }
-  };
-
-  window.logoutAdmin = async function() {
-    await signOut(auth);
-    isAdmin = false;
-    secretAnswersMap = {};
-    if (selectedDay > cloudUnlockedDay) selectedDay = cloudUnlockedDay;
-    updateAdminUI();
-    renderQuestions(selectedDay);
-    showToast("🔒 تم تسجيل الخروج وإخفاء الإجابات");
-  };
-
-  function updateAdminUI() {
-    const btn = document.getElementById("adminLockBtn");
-    const panel = document.getElementById("adminPanel");
-    if (isAdmin) {
-      btn.textContent = "👑 المشرف (متصل)";
-      btn.classList.add("logged-in");
-      panel.classList.add("active");
-    } else {
-      btn.textContent = "🔒 بوابة المشرف";
-      btn.classList.remove("logged-in");
-      panel.classList.remove("active");
-    }
-    populateDayDropdown();
-  }
-
-  function populateDayDropdown() {
-    const select = document.getElementById("daySelect");
-    select.innerHTML = "";
-    for (let d = 1; d <= 100; d++) {
-      const opt = document.createElement("option");
-      opt.value = d;
-      const locked = !isAdmin && d > cloudUnlockedDay;
-      opt.disabled = locked;
-      opt.textContent = `اليوم ${d} (الأسئلة ${(d-1)*10 + 1} - ${d*10}) ${locked ? "🔒 قريباً" : ""}`;
-      select.appendChild(opt);
-    }
-    select.value = selectedDay;
-    document.getElementById("currentDayDisplay").textContent = `اليوم ${cloudUnlockedDay}`;
-    document.getElementById("unlockedCount").textContent = `${cloudUnlockedDay * 10} / 1000`;
-  }
-
-  window.renderQuestions = async function(day) {
-    selectedDay = parseInt(day);
-    userSelections = {};
-    if (isAdmin) await fetchSecretAnswersForDay(selectedDay);
-
-    const startIdx = (selectedDay - 1) * 10;
-    const dayItems = allQuestions
-      .slice(startIdx, startIdx + 10)
-      .filter(q => currentLevelFilter === "all" || q.level === currentLevelFilter);
-
-    document.getElementById("answeredCounterText").textContent = `أجبت على: 0 من ${dayItems.length}`;
-    document.getElementById("dayTitle").textContent = `أسئلة اليوم ${selectedDay} (من ${startIdx + 1} إلى ${startIdx + 10})`;
-
-    const container = document.getElementById("questionsContainer");
-    container.innerHTML = "";
-    const letters = ["أ", "ب", "ج", "د"];
-
-    dayItems.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = `q-card cat-${item.cat}`;
-
-      const optionsHTML = item.options.map((opt, idx) => `
-        <div class="option-item" onclick="selectOption(this, ${item.id}, ${idx}, ${dayItems.length})">
-          <strong style="color:var(--emerald-main);">${letters[idx]})</strong> ${opt}
-        </div>
-      `).join("");
-
-      let adminHTML = "";
-      if (isAdmin) {
-        const secret = secretAnswersMap[item.id] || fallbackSecretAnswers[(item.id - 1) % 10 + 1];
-        adminHTML = `
-          <button class="toggle-ans-btn" onclick="document.getElementById('ans-${item.id}').classList.toggle('visible')">🔑 إجابة المشرف النموذجية</button>
-          <div class="answer-box" id="ans-${item.id}">
-            ✅ الجواب الصحيح: ${letters[secret.ans]}) ${item.options[secret.ans]}<br>
-            <span style="font-weight:400; font-size:0.9rem;">💡 الفائدة: ${secret.info}</span>
-          </div>
-        `;
-      }
-
-      card.innerHTML = `
-        <div class="q-top">
-          <div class="q-badges">
-            <span class="q-number">السؤال #${item.id}</span>
-            <span class="level-badge lvl-${item.level}">${LEVEL_META[item.level].label}</span>
-          </div>
-          <span class="q-category">۞ ${item.catName}</span>
-        </div>
-        <div class="q-text">${item.q}</div>
-        <div class="options-list">${optionsHTML}</div>
-        ${adminHTML}
-      `;
-      container.appendChild(card);
-    });
-  };
-
-  window.selectOption = function(el, qId, optIdx, total) {
-    el.parentElement.querySelectorAll(".option-item").forEach(s => s.classList.remove("selected"));
-    el.classList.add("selected");
-    userSelections[qId] = optIdx;
-    document.getElementById("answeredCounterText").textContent = `أجبت على: ${Object.keys(userSelections).length} من ${total}`;
-  };
-
-  window.setLevelFilter = function(lvl) {
-    currentLevelFilter = lvl;
-    document.querySelectorAll(".level-pill").forEach(b => b.className = "level-pill");
-    document.getElementById(`pill-${lvl}`).classList.add(`active-${lvl}`);
-    renderQuestions(selectedDay);
-  };
-
-  window.switchMainTab = function(tab) {
-    document.getElementById("tabQuiz").classList.toggle("active", tab === "quiz");
-    document.getElementById("tabLeaderboard").classList.toggle("active", tab === "leaderboard");
-    document.getElementById("quizSection").style.display = tab === "quiz" ? "block" : "none";
-    document.getElementById("leaderboardSection").style.display = tab === "leaderboard" ? "block" : "none";
-    if (tab === "leaderboard") loadLeaderboard();
-  };
-
-  window.copyUserAnswers = function() {
-    const startIdx = (selectedDay - 1) * 10;
-    const items = allQuestions.slice(startIdx, startIdx + 10).filter(q => currentLevelFilter === "all" || q.level === currentLevelFilter);
-    const letters = ["أ", "ب", "ج", "د"];
-    const name = document.getElementById("contestantName").value.trim() || "متسابق";
-
-    let text = `۞ مشاركة (${name}) — مسابقة على بصيرة ۞\n📅 اليوم (${selectedDay})\n══════════════════════\n`;
-    items.forEach(item => {
-      const ch = userSelections[item.id];
-      text += `🔹 س${item.id}: ${ch !== undefined ? `${letters[ch]}) ${item.options[ch]}` : "—"}\n`;
-    });
-    text += `══════════════════════\n🌿 قناة على بصيرة`;
-    navigator.clipboard.writeText(text).then(() => showToast("تم نسخ إجاباتك لمشاركتها في القناة ✨"));
-  };
-
-  window.copyDailyPost = function(withAnswers) {
-    if (!isAdmin) return;
-    const startIdx = (selectedDay - 1) * 10;
-    const items = allQuestions.slice(startIdx, startIdx + 10).filter(q => currentLevelFilter === "all" || q.level === currentLevelFilter);
-    const letters = ["أ", "ب", "ج", "د"];
-
-    let text = withAnswers
-      ? `۞ الإجابات النموذجية — مسابقة على بصيرة ۞\n📅 اليوم (${selectedDay})\n══════════════════════\n\n`
-      : `۞ مسابقة 1000 سؤال | قناة على بصيرة ۞\n📅 اليوم (${selectedDay}) — الأسئلة (${startIdx + 1} إلى ${startIdx + 10})\n══════════════════════\n\n`;
-
-    items.forEach(item => {
-      text += `🔹 س${item.id} [${LEVEL_META[item.level].label}]:\n${item.q}\n`;
-      if (!withAnswers) {
-        item.options.forEach((o, i) => text += `   ${letters[i]}) ${o}\n`);
-      } else {
-        const sec = secretAnswersMap[item.id] || fallbackSecretAnswers[(item.id - 1) % 10 + 1];
-        text += `✅ الجواب: ${letters[sec.ans]}) ${item.options[sec.ans]}\n💡 الفائدة: ${sec.info}\n`;
-      }
-      text += `\n`;
-    });
-    text += `══════════════════════\n🌿 شارك في المسابقة عبر الرابط المثبت في قناة: على بصيرة`;
-    navigator.clipboard.writeText(text).then(() => showToast(withAnswers ? "تم نسخ الإجابات النموذجية ✅" : "تم نسخ منشور الأسئلة 📋"));
-  };
-
-  window.revealAllAnswers = () => document.querySelectorAll(".answer-box").forEach(b => b.classList.add("visible"));
-  window.handleAdminButton = () => isAdmin ? logoutAdmin() : document.getElementById("adminModal").classList.add("open");
-  window.closeAdminModal = () => document.getElementById("adminModal").classList.remove("open");
-
-  function showToast(msg) {
-    const t = document.getElementById("toastMsg");
-    t.textContent = msg;
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 3200);
-  }
-
-  document.getElementById("daySelect").addEventListener("change", (e) => renderQuestions(e.target.value));
-
-  setInterval(() => {
-    const now = new Date();
-    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    const diff = tomorrow - now;
-    const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
-    const m = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-    const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-    document.getElementById("nextDropTimer").textContent = `${h}:${m}:${s}`;
-  }, 1000);
-
-  initCloudData();
-</script>
-
+    populateDaySelect();
+    renderQuestions();
+    loadOpenDayConfig();
+    listenToLeaderboard();
+  </script>
 </body>
 </html>
